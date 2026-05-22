@@ -9,3 +9,15 @@ VALUES (nextval('seq_estudiante'),
  'jimenes',
   'M',
   '2000-05-10');
+
+  INSERT INTO profesor (prof_id, 
+prof_nombre,
+prof_apellido,
+prof_genero,
+prof_fecha_nacimiento)
+
+VALUES (nextval('seq_profesor'),
+'Diego',
+ 'Arias',
+  'M',
+  '2000-05-10');

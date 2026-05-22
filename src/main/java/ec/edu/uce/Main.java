@@ -3,7 +3,9 @@ package ec.edu.uce;
 import java.time.LocalDate;
 
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -21,6 +23,8 @@ public class Main {
     public static class App implements QuarkusApplication {
         @Inject
         private EstudianteService eService;
+        @Inject
+        private ProfesorService pService;
 
         @Override
 
@@ -58,12 +62,41 @@ public class Main {
                 System.out.println("No se encontró ningún estudiante ");
 
             }
-
-
             this.eService.eliminar(2);
             System.out.println("ESTUDIANTE ELIMINADO");
-            return 0;
 
+            //------------------------------------------------//
+             Profesor p1 = new Profesor();
+            p1.setNombre("Jonas");
+            p1.setApellido("cruz");
+            p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            p1.setGenero("M");
+            this.pService.guardar(p1);
+
+            this.pService.buscar(1);
+
+            if (p1 != null) {
+                System.out.println("Profesor encontrado con éxito:");
+                System.out.println("Nombre: " + p1.getNombre());
+                System.out.println("Apellido: " + p1.getApellido());
+                System.out.println("Género: " + p1.getGenero());
+            } else {}
+            
+
+            if (p1 != null) {
+
+                p1.setApellido(" suarez");
+
+                this.pService.actualizar(p1);
+                System.out.println("profesor actualizado");
+
+            } else {}
+                
+            
+            this.pService.eliminar(2);
+            System.out.println("Profesor ELIMINADO");
+
+            return 0;
         }
     }
 }
