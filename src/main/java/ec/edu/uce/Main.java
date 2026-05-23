@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
@@ -39,7 +40,7 @@ public class Main {
             e1.setGenero("M");
             this.eService.guardar(e1);
 
-            this.eService.buscar(2);
+           /*  this.eService.buscar(2);
 
             if (e1 != null) {
                 System.out.println("Estudiante encontrado con éxito:");
@@ -58,15 +59,33 @@ public class Main {
                 this.eService.actualizar(e1);
                 System.out.println("estudiante actualizado");
 
-            } else {
-                System.out.println("No se encontró ningún estudiante ");
-
-            }
+            } else { }
             this.eService.eliminar(2);
-            System.out.println("ESTUDIANTE ELIMINADO");
+            System.out.println("ESTUDIANTE ELIMINADO");*/
+
+            List<Estudiante> estudiantes = this.eService.buscarTodos(null);
+            System.out.println("Lista de estudiantes:");
+            for (Estudiante est : estudiantes) {
+                System.out.println("- " + est.getNombre() + " " + est.getApellido());
+            }
+
+                List<Estudiante> estudiantesPorNombre = this.eService.buscarPorNombre("jose");
+            System.out.println("Estudiantes con el nombre 'jose':");
+            for (Estudiante est : estudiantesPorNombre) {
+                System.out.println("- " + est.getNombre() + " " + est.getApellido());
+            }   
+
+            Estudiante estudiantePorCedula = this.eService.buscarPorCedula("1234567890");
+            if (estudiantePorCedula != null) {  
+                System.out.println("Estudiante encontrado con cédula '1234567890':");
+                System.out.println("- " + estudiantePorCedula.getNombre() + " " + estudiantePorCedula.getApellido());
+            } else {
+                System.out.println("No se encontró ningún estudiante con la cédula '1234567890'");
+            }
+
 
             //------------------------------------------------//
-             Profesor p1 = new Profesor();
+            /* Profesor p1 = new Profesor();
             p1.setNombre("Jonas");
             p1.setApellido("cruz");
             p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
@@ -94,7 +113,7 @@ public class Main {
                 
             
             this.pService.eliminar(2);
-            System.out.println("Profesor ELIMINADO");
+            System.out.println("Profesor ELIMINADO");*/
 
             return 0;
         }

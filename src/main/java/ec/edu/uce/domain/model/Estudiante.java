@@ -2,7 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
-import io.quarkus.Generated;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +20,9 @@ public class Estudiante {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generador")
     @Column(name = "estu_id")
     private Integer id;
+
+    @Column(name = "estu_cedula")
+    private String cedula;
 
     @Column(name = "estu_nombre")
     private String nombre;
@@ -40,6 +43,14 @@ public class Estudiante {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
     public String getNombre() {
@@ -72,6 +83,12 @@ public class Estudiante {
 
     public void setGenero(String genero) {
         this.genero = genero;
+    }
+
+    @Override
+    public String toString() {
+        return "Estudiante [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
+                + ", fechaNacimiento=" + fechaNacimiento + ", cedula=" + cedula + "]";
     }
 
 }
