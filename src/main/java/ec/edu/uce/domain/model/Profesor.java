@@ -2,7 +2,6 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,14 +23,23 @@ public class Profesor {
     @Column(name = "prof_nombre")
     private String nombre;
 
-    @Column(name ="prof_apellido")
+    @Column(name = "prof_apellido")
     private String apellido;
 
-    @Column (name = "prof_genero")
+    @Column(name = "prof_genero")
     private String genero;
 
     @Column(name = "prof_fecha_nacimiento")
     private LocalDate fechaNacimiento;
+
+    @Column(name = "prof_materia")
+    private String materia;
+
+    @Column(name = "prof_titulo")
+    private String titulo;
+
+    @Column(name = "prof_telefono")
+    private String telefono;
 
     public Integer getId() {
         return id;
@@ -73,8 +81,35 @@ public class Profesor {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-    
+    public String getMateria() {
+        return materia;
+    }
 
+    public void setMateria(String materia) {
+        this.materia = materia;
+    }
 
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    @Override
+    public String toString() {
+        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
+                + ", fechaNacimiento=" + fechaNacimiento + ", materia=" + materia + ", titulo=" + titulo + ", telefono="
+                + telefono + "]";
+    }
 
 }

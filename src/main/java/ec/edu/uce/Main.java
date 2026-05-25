@@ -33,14 +33,14 @@ public class Main {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
-            Estudiante e1 = new Estudiante();
+           /* Estudiante e1 = new Estudiante();
             e1.setNombre("Jairo");
             e1.setApellido("Pinto");
             e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
             e1.setGenero("M");
             this.eService.guardar(e1);
 
-           /*  this.eService.buscar(2);
+             this.eService.buscar(2);
 
             if (e1 != null) {
                 System.out.println("Estudiante encontrado con éxito:");
@@ -61,7 +61,7 @@ public class Main {
 
             } else { }
             this.eService.eliminar(2);
-            System.out.println("ESTUDIANTE ELIMINADO");*/
+            System.out.println("ESTUDIANTE ELIMINADO");
 
             List<Estudiante> estudiantes = this.eService.buscarTodos(null);
             System.out.println("Lista de estudiantes:");
@@ -83,16 +83,46 @@ public class Main {
                 System.out.println("No se encontró ningún estudiante con la cédula '1234567890'");
             }
 
-
+*/
             //------------------------------------------------//
-            /* Profesor p1 = new Profesor();
+             Profesor p1 = new Profesor();
             p1.setNombre("Jonas");
             p1.setApellido("cruz");
             p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
             p1.setGenero("M");
+            p1.setMateria("literatura");
+            p1.setTelefono("1234567890");
+            p1.setTitulo("Magister");
             this.pService.guardar(p1);
 
-            this.pService.buscar(1);
+            List<Profesor> profesorPorMateria = this.pService.buscarPorMateria("matematicas");
+
+            System.out.println("PROFESORES DE MATEMATICAS");
+            for (Profesor prof: profesorPorMateria)
+            {
+                System.out.println("-"+prof.getNombre()+" "+prof.getApellido());
+
+            }
+
+            List<Profesor> profesorPorTitulo =this.pService.buscarPorTitulo("Ingeniero");
+
+            System.out.println("PROFESORES CON TITULO DE INGENIERIA");
+
+            for (Profesor prof: profesorPorTitulo){
+
+                System.out.println("-"+prof.getNombre()+" "+prof.getApellido());
+            }
+
+
+            Profesor profesorPorTelefono = this.pService.buscarPorTelefono("1234567890");
+            if (profesorPorTelefono != null) {  
+                System.out.println("Profesor encontrado con telefono '1234567890':");
+                System.out.println("- " +profesorPorTelefono.getNombre()  + " " +profesorPorTelefono.getApellido() );
+            } else {
+                System.out.println("No se encontró ningún profesor con telefono '1234567890'");
+            }
+
+            /*this.pService.buscar(1);
 
             if (p1 != null) {
                 System.out.println("Profesor encontrado con éxito:");

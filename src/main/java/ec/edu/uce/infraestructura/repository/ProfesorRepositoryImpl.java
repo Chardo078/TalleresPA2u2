@@ -1,10 +1,13 @@
 package ec.edu.uce.infraestructura.repository;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -37,6 +40,32 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
         this.eManager.remove(this.seleccionarPorId(id));
 
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorMateria(String materia) {
+        TypedQuery<Profesor> miquery = this.eManager.createQuery("SELECT p FROM Profesor p WHERE p.materia= :materia",
+                Profesor.class);
+        miquery.setParameter("materia", materia);
+        return miquery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorTitulo(String titulo) {
+        TypedQuery<Profesor> miquery = this.eManager.createQuery("SELECT p FROM Profesor p Where p.titulo = :titulo",
+                Profesor.class);
+        miquery.setParameter("titulo", titulo);
+        return miquery.getResultList();
+
+    }
+
+    @Override
+    public Profesor seleccionarPorTelefono(String telefono) {
+        TypedQuery<Profesor> miquery = this.eManager.createQuery("SELECT p FROM Profesor p WHERE p.telefono = :telefono",
+                Profesor.class);
+        miquery.setParameter("telefono", telefono);
+        return miquery.getResultList().getFirst(); 
     }
 
 }
