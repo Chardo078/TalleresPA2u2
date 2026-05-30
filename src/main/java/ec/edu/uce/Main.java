@@ -33,15 +33,14 @@ public class Main {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
-            
-              Estudiante e1 = new Estudiante();
-              e1.setNombre("Jairo");
-              e1.setApellido("Pinto");
-              e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-              e1.setGenero("M");
-              this.eService.guardar(e1);
-              
-              /*
+            Estudiante e1 = new Estudiante();
+            e1.setNombre("Jairo");
+            e1.setApellido("Pinto");
+            e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            e1.setGenero("M");
+            this.eService.guardar(e1);
+
+            /*
              * 
              * this.eService.buscar(2);
              * 
@@ -91,19 +90,25 @@ public class Main {
              * 
              * 
              * 
-             */ 
-            //Estudiante estudiantePorGenero = (Estudiante) this.eService.buscarPorGenero("F");
-List<Estudiante> estudiantesPorRangoFechas = this.eService.buscarPorFechaNacEstudiantes
-                    (LocalDate.of(2000, 03, 21), LocalDate.of(2001, 06, 25));
+             */
+            // Estudiante estudiantePorGenero = (Estudiante)
+            // this.eService.buscarPorGenero("F");
+            List<Estudiante> estudiantesPorRangoFechas = this.eService
+                    .buscarPorFechaNacEstudiantes(LocalDate.of(2000, 03, 21), LocalDate.of(2001, 06, 25));
             System.out.println("\nEstudiantes nacidos entre 2000 y 2001:");
             for (Estudiante est : estudiantesPorRangoFechas) {
                 System.out.println(est);
             }
 
-             Long totalEstudiantes = this.eService.contarEstudiantes();
+            Long totalEstudiantes = this.eService.contarEstudiantes();
             System.out.println("\nTotal de estudiantes registrados: " + totalEstudiantes);
 
-        
+            List<Estudiante> estudiantesNative = this.eService.buscarTodosNative();
+         
+            for (Estudiante est : estudiantesNative) {
+                System.out.println(est);
+            }
+
             // ------------------------------------------------//
             /*
              * Profesor p1 = new Profesor();

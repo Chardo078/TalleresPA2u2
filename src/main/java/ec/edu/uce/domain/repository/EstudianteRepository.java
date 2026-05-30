@@ -29,4 +29,5 @@ public interface EstudianteRepository {
 
     public Long seleccionarContar ();
 
+    public List<Estudiante> seleccionarTodosNative();
 }

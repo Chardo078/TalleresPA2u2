@@ -102,4 +102,13 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
 
     }
 
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccionarTodosNative() {
+        Query miquery =  this.eManager.createNativeQuery("SELECT * FROM estudiante",
+         Estudiante.class);
+      return miquery.getResultList();
+
+        }
+
 }

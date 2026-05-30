@@ -69,6 +69,13 @@ public class EstudianteService {
 
     }
 
+    public List<Estudiante> buscarTodosNative() {
+        return this.estudianteRepository.seleccionarTodosNative();
+
+    }
+
+
+
 
 
 }
