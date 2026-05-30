@@ -2,17 +2,27 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
 
-
+import jakarta.inject.Named;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "estudiante")
+
+@NamedQueries({
+        @NamedQuery(name = "Estudiante.buscarporGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+@NamedQuery(name = "Estudiante.buscarporfechaNacimiento", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin") , 
+  @NamedQuery(name = "Estudiante.count", query = "SELECT COUNT(e) FROM Estudiante e")
+
+    })
+
 public class Estudiante {
 
     @Id
@@ -32,7 +42,6 @@ public class Estudiante {
 
     @Column(name = "estu_genero")
     private String genero;
-  
 
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
@@ -77,7 +86,7 @@ public class Estudiante {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-      public String getGenero() {
+    public String getGenero() {
         return genero;
     }
 

@@ -1,5 +1,6 @@
 package ec.edu.uce.infraestructura.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -8,6 +9,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Typed;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -61,8 +63,43 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
                 Estudiante.class);
         miquery.setParameter("cedula", cedula);
         // return miquery.getSingleResult();
-       // return miquery.getResultList().getFirst();
-    return miquery.getResultList().getLast();
+        // return miquery.getResultList().getFirst();
+        return miquery.getResultList().getLast();
+    }
+
+    // 1.2 NamedQuery
+    @Override
+    public List<Estudiante> seleccionarPorGenero(String genero) {
+
+        Query miquery = this.eManager.createNamedQuery("Estudiante.buscarporGenero");
+        miquery.setParameter("genero", genero);
+        return (List<Estudiante>) miquery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorGeneroTyped(String genero) {
+        TypedQuery<Estudiante> miquery = this.eManager.createNamedQuery("Estudiante.buscarporGenero",
+                Estudiante.class);
+        miquery.setParameter("genero", genero);
+        return miquery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorFechaNacEstudiantes(LocalDate Inicio,
+            LocalDate Fin) {
+        TypedQuery<Estudiante> miquery = this.eManager.createNamedQuery("Estudiante.buscarporfechaNacimiento",
+                Estudiante.class);
+        miquery.setParameter("inicio", Inicio);
+        miquery.setParameter("fin", Fin);
+        return miquery.getResultList();
+
+    }
+
+    @Override
+    public Long seleccionarContar() {
+        TypedQuery<Long> miquery = this.eManager.createNamedQuery("Estudiante.count", Long.class);
+        return miquery.getSingleResult();
+
     }
 
 }
