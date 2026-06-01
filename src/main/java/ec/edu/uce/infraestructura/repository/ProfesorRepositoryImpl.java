@@ -7,6 +7,7 @@ import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -88,11 +89,43 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
     @Override
     public List<Profesor> listarTodos() {
 
-        TypedQuery<Profesor> miquery= this.eManager.createNamedQuery("Profesor.listarTodos", Profesor.class);
+        TypedQuery<Profesor> miquery = this.eManager.createNamedQuery("Profesor.listarTodos", Profesor.class);
 
         return miquery.getResultList();
-  
+
     }
 
+    @Override
+    public List<Profesor> listarTodosNativo() {
+
+        Query miquery = this.eManager.createNativeQuery("SELECT * FROM profesor ", Profesor.class);
+        return miquery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorMateriaNativo(String materia) {
+        Query miquery = this.eManager.createNativeQuery("SELECT * FROM profesor WHERE prof_materia = :materia",
+                Profesor.class);
+        miquery.setParameter("materia", materia);
+        return miquery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorApellidoNativo(String apellido) {
+        Query miquery = this.eManager.createNativeQuery("SELECT * FROM profesor WHERE prof_apellido = :apellido",
+                Profesor.class);
+
+        miquery.setParameter("apellido", apellido);
+        return miquery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorTelefonoNativo(String telefono) {
+        Query miquery = this.eManager.createNativeQuery("SELECT * FROM profesor WHERE prof_telefono = :telefono",
+                Profesor.class);
+        miquery.setParameter("telefono", telefono);
+        return miquery.getResultList();
+
+    }
 
 }

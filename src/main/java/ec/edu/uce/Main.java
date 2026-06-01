@@ -98,9 +98,31 @@ public class Main {
             List<Profesor> pTodos = this.pService.buscarTodos();
             System.out.println("Todos Los Registros: ");
 
-            for(Profesor pTod :pTodos)
-            {
+            for (Profesor pTod : pTodos) {
                 System.out.println(pTod);
+            }
+
+            List<Profesor> pTodosNativo = this.pService.buscarTodosNativo();
+            System.out.println("Listar Todos QueryNativo");
+            for (Profesor pTodosN : pTodosNativo) {
+                System.out.println(pTodosN);
+            }
+            List<Profesor> pMateriaNativo = this.pService.buscarPorMateriaNativo("matematicas");
+            System.out.println("Profesores con materia de matematicas (Nativo):");
+            for (Profesor pMateriaN : pMateriaNativo) {
+                System.out.println("- " + pMateriaN.getNombre() + " " + pMateriaN.getApellido());
+            }
+
+            List<Profesor> pApellidoNativo = this.pService.buscarPorApellidoNativo("Cruz");
+            System.out.println("Profesores con apellido buscado (Nativo):");
+            for (Profesor pApellidoN : pApellidoNativo) {
+                System.out.println("- " + pApellidoN.getNombre() + " " + pApellidoN.getApellido());
+            }
+
+            List<Profesor> pTelefonoNativo = this.pService.buscarPorTelefonoNativo("0987654321");
+            System.out.println("PROFESORES CON EL TELEFONO BUSCADO (nativo):");
+            for (Profesor pTelefonoN : pTelefonoNativo) {
+                System.out.println("- " + pTelefonoN.getNombre() + " " + pTelefonoN.getApellido());
             }
             return 0;
         }

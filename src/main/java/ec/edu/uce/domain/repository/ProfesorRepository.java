@@ -26,6 +26,14 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorGenero(String genero);
 
     public List<Profesor> listarTodos();
+
+    public List<Profesor> listarTodosNativo();
+
+    public List<Profesor> seleccionarPorMateriaNativo(String materia);
+
+    public List<Profesor> seleccionarPorApellidoNativo(String apellido);
+
+    public List<Profesor> seleccionarPorTelefonoNativo(String telefono);
     
 
 }

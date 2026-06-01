@@ -18,10 +18,10 @@ import jakarta.persistence.Table;
 
 @NamedQueries({
         @NamedQuery(name = "Estudiante.buscarporGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
-@NamedQuery(name = "Estudiante.buscarporfechaNacimiento", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin") , 
-  @NamedQuery(name = "Estudiante.count", query = "SELECT COUNT(e) FROM Estudiante e")
+        @NamedQuery(name = "Estudiante.buscarporfechaNacimiento", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :inicio AND :fin"),
+        @NamedQuery(name = "Estudiante.count", query = "SELECT COUNT(e) FROM Estudiante e")
 
-    })
+})
 
 public class Estudiante {
 
