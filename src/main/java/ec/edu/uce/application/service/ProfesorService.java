@@ -43,9 +43,27 @@ public class ProfesorService {
 
     }
 
-    public Profesor buscarPorTelefono(String Telefono) {
+    public Profesor buscarPorTelefono(String telefono) {
 
-        return this.profesorRepository.seleccionarPorTelefono(Telefono);
+        return this.profesorRepository.seleccionarPorTelefono(telefono);
     }
+
+    public List<Profesor> buscaPorNombre(String nombre){
+
+        return this.profesorRepository.seleccionarPorNombre(nombre);
+
+    }
+
+    public List<Profesor> buscarPorGenero(String genero){
+
+        return this.profesorRepository.seleccionarPorGenero(genero);
+    }
+
+    public List<Profesor> buscarTodos(){
+
+        return this.profesorRepository.listarTodos();
+    }
+
+
 
 }

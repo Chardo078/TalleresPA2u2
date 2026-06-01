@@ -62,10 +62,37 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     @Override
     public Profesor seleccionarPorTelefono(String telefono) {
-        TypedQuery<Profesor> miquery = this.eManager.createQuery("SELECT p FROM Profesor p WHERE p.telefono = :telefono",
+        TypedQuery<Profesor> miquery = this.eManager.createQuery(
+                "SELECT p FROM Profesor p WHERE p.telefono = :telefono",
                 Profesor.class);
         miquery.setParameter("telefono", telefono);
-        return miquery.getResultList().getFirst(); 
+        return miquery.getResultList().getFirst();
     }
+
+    @Override
+    public List<Profesor> seleccionarPorNombre(String nombre) {
+        TypedQuery<Profesor> miquery = this.eManager.createNamedQuery("Profesor.buscarPorNombre", Profesor.class);
+        miquery.setParameter("nombre", nombre);
+        return miquery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorGenero(String genero) {
+        TypedQuery<Profesor> miquery = this.eManager.createNamedQuery("Profesor.buscarPorGenero", Profesor.class);
+        miquery.setParameter("genero", genero);
+        return miquery.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> listarTodos() {
+
+        TypedQuery<Profesor> miquery= this.eManager.createNamedQuery("Profesor.listarTodos", Profesor.class);
+
+        return miquery.getResultList();
+  
+    }
+
 
 }
