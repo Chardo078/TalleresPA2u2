@@ -33,14 +33,28 @@ public class Main {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
+            Estudiante e1 = new Estudiante();
+            e1.setNombre(null);
+            e1.setApellido(null);
+            e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            e1.setGenero("M");
+            this.eService.guardar(e1);
+
+            Estudiante e2 = new Estudiante();
+            e2.setNombre(null);
+            e2.setApellido("Pila");
+            e2.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            e2.setGenero("M");
+            this.eService.guardar(e2);
+
+            Estudiante e3 = new Estudiante();
+            e3.setNombre("Jair");
+            e3.setApellido(null);
+            e3.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            e3.setGenero("M");
+            this.eService.guardar(e3);
+
             /*
-             * Estudiante e1 = new Estudiante();
-             * e1.setNombre("Jairo");
-             * e1.setApellido("Pinto");
-             * e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-             * e1.setGenero("M");
-             * this.eService.guardar(e1);
-             * 
              * 
              * 
              * 
@@ -69,62 +83,123 @@ public class Main {
              * 
              * 
              * 
+             * 
+             * Profesor p1 = new Profesor();
+             * p1.setNombre("Johana");
+             * p1.setApellido("Cruz");
+             * p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+             * p1.setGenero("F");
+             * p1.setMateria("literatura");
+             * p1.setTelefono("1234567890");
+             * p1.setTitulo("Magister");
+             * this.pService.guardar(p1);
+             * 
+             * List<Profesor> pNombre = this.pService.buscaPorNombre("Johana");
+             * 
+             * for (Profesor pNom : pNombre) {
+             * 
+             * System.out.println("Profesores Registrados con el nombre buscado : " +
+             * pNom.getNombre() + " "
+             * + pNom.getApellido());
+             * }
+             * 
+             * List<Profesor> pGenero = this.pService.buscarPorGenero("M");
+             * System.out.println("Los Profesores de Genero Masculino son:");
+             * for (Profesor pGen : pGenero) {
+             * System.out.println(
+             * "- " + pGen.getNombre() + " " + pGen.getApellido());
+             * 
+             * }
+             * List<Profesor> pTodos = this.pService.buscarTodos();
+             * System.out.println("Todos Los Registros: ");
+             * 
+             * for (Profesor pTod : pTodos) {
+             * System.out.println(pTod);
+             * }
+             * 
+             * List<Profesor> pTodosNativo = this.pService.buscarTodosNativo();
+             * System.out.println("Listar Todos QueryNativo");
+             * for (Profesor pTodosN : pTodosNativo) {
+             * System.out.println(pTodosN);
+             * }
+             * List<Profesor> pMateriaNativo =
+             * this.pService.buscarPorMateriaNativo("matematicas");
+             * System.out.println("Profesores con materia de matematicas (Nativo):");
+             * for (Profesor pMateriaN : pMateriaNativo) {
+             * System.out.println("- " + pMateriaN.getNombre() + " " +
+             * pMateriaN.getApellido());
+             * }
+             * 
+             * List<Profesor> pApellidoNativo =
+             * this.pService.buscarPorApellidoNativo("Cruz");
+             * System.out.println("Profesores con apellido buscado (Nativo):");
+             * for (Profesor pApellidoN : pApellidoNativo) {
+             * System.out.println("- " + pApellidoN.getNombre() + " " +
+             * pApellidoN.getApellido());
+             * }
+             * 
+             * List<Profesor> pTelefonoNativo =
+             * this.pService.buscarPorTelefonoNativo("0987654321");
+             * System.out.println("PROFESORES CON EL TELEFONO BUSCADO (nativo):");
+             * for (Profesor pTelefonoN : pTelefonoNativo) {
+             * System.out.println("- " + pTelefonoN.getNombre() + " " +
+             * pTelefonoN.getApellido());
+             * }
              */
-            Profesor p1 = new Profesor();
-            p1.setNombre("Johana");
-            p1.setApellido("Cruz");
-            p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-            p1.setGenero("F");
-            p1.setMateria("literatura");
-            p1.setTelefono("1234567890");
-            p1.setTitulo("Magister");
-            this.pService.guardar(p1);
 
-            List<Profesor> pNombre = this.pService.buscaPorNombre("Johana");
+            List<Estudiante> eTodosCriteria = this.eService.buscarTodosCriteria();
 
-            for (Profesor pNom : pNombre) {
+            System.out.println("Todos los registros(Criteria API)");
 
-                System.out.println("Profesores Registrados con el nombre buscado : " + pNom.getNombre() + " "
-                        + pNom.getApellido());
+            for (Estudiante eTodosC : eTodosCriteria) {
+
+                System.out.println(eTodosC);
             }
 
-            List<Profesor> pGenero = this.pService.buscarPorGenero("M");
-            System.out.println("Los Profesores de Genero Masculino son:");
-            for (Profesor pGen : pGenero) {
-                System.out.println(
-                        "- " + pGen.getNombre() + " " + pGen.getApellido());
+            List<Estudiante> eNombreCriteria = this.eService.buscarPorNombreCriteria("Jairo");
 
-            }
-            List<Profesor> pTodos = this.pService.buscarTodos();
-            System.out.println("Todos Los Registros: ");
+            System.out.println("Estudiantes con el nombre buscado(Criteria API)");
 
-            for (Profesor pTod : pTodos) {
-                System.out.println(pTod);
+            for (Estudiante eNombreC : eNombreCriteria) {
+
+                System.out.println(eNombreC);
             }
 
-            List<Profesor> pTodosNativo = this.pService.buscarTodosNativo();
-            System.out.println("Listar Todos QueryNativo");
-            for (Profesor pTodosN : pTodosNativo) {
-                System.out.println(pTodosN);
-            }
-            List<Profesor> pMateriaNativo = this.pService.buscarPorMateriaNativo("matematicas");
-            System.out.println("Profesores con materia de matematicas (Nativo):");
-            for (Profesor pMateriaN : pMateriaNativo) {
-                System.out.println("- " + pMateriaN.getNombre() + " " + pMateriaN.getApellido());
+            List<Estudiante> eDinamicoCriteria = this.eService.buscarDinamicoCriteria("Jair", null);
+
+            System.out.println("Estudiantes con el nombre y apellido nulo(Criteria API)");
+
+            for (Estudiante eDinamicoC : eDinamicoCriteria) {
+
+                System.out.println(eDinamicoC);
+
             }
 
-            List<Profesor> pApellidoNativo = this.pService.buscarPorApellidoNativo("Cruz");
-            System.out.println("Profesores con apellido buscado (Nativo):");
-            for (Profesor pApellidoN : pApellidoNativo) {
-                System.out.println("- " + pApellidoN.getNombre() + " " + pApellidoN.getApellido());
+             List<Estudiante> eDinamicoCriteria1 = this.eService.buscarDinamicoCriteria(null, null);
+
+            System.out.println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
+
+            for (Estudiante eDinamicoC1 : eDinamicoCriteria1) {
+
+                System.out.println(eDinamicoC1);
+
             }
 
-            List<Profesor> pTelefonoNativo = this.pService.buscarPorTelefonoNativo("0987654321");
-            System.out.println("PROFESORES CON EL TELEFONO BUSCADO (nativo):");
-            for (Profesor pTelefonoN : pTelefonoNativo) {
-                System.out.println("- " + pTelefonoN.getNombre() + " " + pTelefonoN.getApellido());
+             List<Estudiante> eDinamicoCriteria2 = this.eService.buscarDinamicoCriteria(null, "Pila");
+
+            System.out.println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
+
+            for (Estudiante eDinamicoC2 : eDinamicoCriteria2) {
+
+                System.out.println(eDinamicoC2);
+
             }
+
+
+
+
             return 0;
         }
+
     }
 }

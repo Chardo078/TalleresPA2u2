@@ -36,13 +36,13 @@ public class EstudianteService {
 
     }
 
-    public List<Estudiante> buscarTodos (Estudiante estudiante) {
+    public List<Estudiante> buscarTodos(Estudiante estudiante) {
         return this.estudianteRepository.seleccionarTodos();
-    }  
-    
+    }
+
     public List<Estudiante> buscarPorNombre(String nombre) {
         return this.estudianteRepository.seleccionarPorNombre(nombre);
-    }   
+    }
 
     public Estudiante buscarPorCedula(String cedula) {
         return this.estudianteRepository.seleccionarPorCedula(cedula);
@@ -74,7 +74,22 @@ public class EstudianteService {
 
     }
 
+    public List<Estudiante> buscarTodosCriteria() {
 
+        return this.estudianteRepository.seleccionarTodosCriteria();
+
+    }
+
+    public List<Estudiante> buscarPorNombreCriteria(String nombre){
+
+        return this.estudianteRepository.seleccionarPorNombreCriteria(nombre);
+        
+    }
+
+    public List<Estudiante> buscarDinamicoCriteria(String nombre, String apellido){
+
+        return this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
+    }
 
 
 
