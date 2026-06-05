@@ -1,5 +1,6 @@
 package ec.edu.uce.infraestructura.repository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Profesor;
@@ -9,6 +10,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -128,4 +133,50 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     }
 
-}
+    @Override
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre) {
+        CriteriaBuilder cb = this.eManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> miqueri = cb.createQuery(Profesor.class);
+        Root<Profesor> root = miqueri.from(Profesor.class);
+        Predicate pr1 = cb.equal(root.get("nombre"), nombre);
+        miqueri.select(root).where(pr1);
+
+        TypedQuery<Profesor> queri = this.eManager.createQuery(miqueri);
+        return queri.getResultList();
+
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorGeneroCriteria(String genero) {
+
+        CriteriaBuilder cb = this.eManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> miqueri = cb.createQuery(Profesor.class);
+        Root<Profesor> root = miqueri.from(Profesor.class);
+        List<Predicate> condicion = new ArrayList<>();
+        if (genero != null) {
+
+            Predicate pr1 = cb.equal(root.get("genero"), genero);
+            condicion.add(pr1);
+
+        }
+
+        TypedQuery<Profesor> queri = this.eManager.createQuery(miqueri);
+        return queri.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorTituloCriteria(String titulo) {
+        
+             CriteriaBuilder cb = this.eManager.getCriteriaBuilder();
+        CriteriaQuery<Profesor> miqueri = cb.createQuery(Profesor.class);
+        Root<Profesor> root = miqueri.from(Profesor.class);
+        Predicate pr1 = cb.equal(root.get("titulo"), titulo);
+        miqueri.select(root).where(pr1);
+
+        TypedQuery<Profesor> queri = this.eManager.createQuery(miqueri);
+        return queri.getResultList();
+
+    }
+    }
+
+

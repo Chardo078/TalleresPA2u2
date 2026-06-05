@@ -5,7 +5,6 @@ import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
-import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -33,28 +32,29 @@ public class Main {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
-            Estudiante e1 = new Estudiante();
-            e1.setNombre(null);
-            e1.setApellido(null);
-            e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-            e1.setGenero("M");
-            this.eService.guardar(e1);
-
-            Estudiante e2 = new Estudiante();
-            e2.setNombre(null);
-            e2.setApellido("Pila");
-            e2.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-            e2.setGenero("M");
-            this.eService.guardar(e2);
-
-            Estudiante e3 = new Estudiante();
-            e3.setNombre("Jair");
-            e3.setApellido(null);
-            e3.setFechaNacimiento(LocalDate.of(1998, 6, 15));
-            e3.setGenero("M");
-            this.eService.guardar(e3);
-
             /*
+             * Estudiante e1 = new Estudiante();
+             * e1.setNombre(null);
+             * e1.setApellido(null);
+             * e1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+             * e1.setGenero("M");
+             * this.eService.guardar(e1);
+             * 
+             * Estudiante e2 = new Estudiante();
+             * e2.setNombre(null);
+             * e2.setApellido("Pila");
+             * e2.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+             * e2.setGenero("M");
+             * this.eService.guardar(e2);
+             * 
+             * Estudiante e3 = new Estudiante();
+             * e3.setNombre("Jair");
+             * e3.setApellido(null);
+             * e3.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+             * e3.setGenero("M");
+             * this.eService.guardar(e3);
+             * 
+             * 
              * 
              * 
              * 
@@ -145,58 +145,94 @@ public class Main {
              * System.out.println("- " + pTelefonoN.getNombre() + " " +
              * pTelefonoN.getApellido());
              * }
+             * 
+             * 
+             * List<Estudiante> eTodosCriteria = this.eService.buscarTodosCriteria();
+             * 
+             * System.out.println("Todos los registros(Criteria API)");
+             * 
+             * for (Estudiante eTodosC : eTodosCriteria) {
+             * 
+             * System.out.println(eTodosC);
+             * }
+             * 
+             * List<Estudiante> eNombreCriteria =
+             * this.eService.buscarPorNombreCriteria("Jairo");
+             * 
+             * System.out.println("Estudiantes con el nombre buscado(Criteria API)");
+             * 
+             * for (Estudiante eNombreC : eNombreCriteria) {
+             * 
+             * System.out.println(eNombreC);
+             * }
+             * 
+             * List<Estudiante> eDinamicoCriteria =
+             * this.eService.buscarDinamicoCriteria("Jair", null);
+             * 
+             * System.out.println("Estudiantes con el nombre y apellido nulo(Criteria API)"
+             * );
+             * 
+             * for (Estudiante eDinamicoC : eDinamicoCriteria) {
+             * 
+             * System.out.println(eDinamicoC);
+             * 
+             * }
+             * 
+             * List<Estudiante> eDinamicoCriteria1 =
+             * this.eService.buscarDinamicoCriteria(null, null);
+             * 
+             * System.out.
+             * println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
+             * 
+             * for (Estudiante eDinamicoC1 : eDinamicoCriteria1) {
+             * 
+             * System.out.println(eDinamicoC1);
+             * 
+             * }
+             * 
+             * List<Estudiante> eDinamicoCriteria2 =
+             * this.eService.buscarDinamicoCriteria(null, "Pila");
+             * 
+             * System.out.
+             * println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
+             * 
+             * for (Estudiante eDinamicoC2 : eDinamicoCriteria2) {
+             * 
+             * System.out.println(eDinamicoC2);
+             * 
+             * }
              */
 
-            List<Estudiante> eTodosCriteria = this.eService.buscarTodosCriteria();
+            Profesor p1 = new Profesor();
+            p1.setNombre("Johana");
+            p1.setApellido("Cruz");
+            p1.setFechaNacimiento(LocalDate.of(1998, 6, 15));
+            p1.setGenero("F");
+            p1.setMateria("literatura");
+            p1.setTelefono("1234567890");
+            p1.setTitulo("Magister");
+            this.pService.guardar(p1);
 
-            System.out.println("Todos los registros(Criteria API)");
+            List<Profesor> eNombreCriteria = this.pService.seleccionarPorNombreCriteria("Johana");
+            System.out.println("Nombre Buscado Criteria");
 
-            for (Estudiante eTodosC : eTodosCriteria) {
-
-                System.out.println(eTodosC);
+            for (Profesor pro : eNombreCriteria) {
+                System.out.println(pro);
             }
 
-            List<Estudiante> eNombreCriteria = this.eService.buscarPorNombreCriteria("Jairo");
+            List<Profesor> eGeneroCriteria = this.pService.seleccionarPorGeneroCriteria("F");
+            System.out.println("Genero Buscado Criteria");
 
-            System.out.println("Estudiantes con el nombre buscado(Criteria API)");
-
-            for (Estudiante eNombreC : eNombreCriteria) {
-
-                System.out.println(eNombreC);
+            for (Profesor pro : eGeneroCriteria) {
+                System.out.println(pro);
             }
 
-            List<Estudiante> eDinamicoCriteria = this.eService.buscarDinamicoCriteria("Jair", null);
+            List<Profesor> eTituloCriteria = this.pService.seleccionarPorTituloCriteria("Magister");
+            System.out.println("Titulo buscado Criteria");
 
-            System.out.println("Estudiantes con el nombre y apellido nulo(Criteria API)");
-
-            for (Estudiante eDinamicoC : eDinamicoCriteria) {
-
-                System.out.println(eDinamicoC);
-
+            for (Profesor pro : eTituloCriteria) {
+                System.out.println(pro);
             }
-
-             List<Estudiante> eDinamicoCriteria1 = this.eService.buscarDinamicoCriteria(null, null);
-
-            System.out.println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
-
-            for (Estudiante eDinamicoC1 : eDinamicoCriteria1) {
-
-                System.out.println(eDinamicoC1);
-
-            }
-
-             List<Estudiante> eDinamicoCriteria2 = this.eService.buscarDinamicoCriteria(null, "Pila");
-
-            System.out.println("Estudiantes con el nombre nulo y apellido nulo(Criteria API)");
-
-            for (Estudiante eDinamicoC2 : eDinamicoCriteria2) {
-
-                System.out.println(eDinamicoC2);
-
-            }
-
-
-
 
             return 0;
         }

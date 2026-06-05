@@ -2,7 +2,6 @@ package ec.edu.uce.domain.repository;
 
 import java.util.List;
 
-
 import ec.edu.uce.domain.model.Profesor;
 
 public interface ProfesorRepository {
@@ -34,6 +33,13 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorApellidoNativo(String apellido);
 
     public List<Profesor> seleccionarPorTelefonoNativo(String telefono);
+
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre);
+
+    public List<Profesor> seleccionarPorGeneroCriteria(String genero);
+
+    public List<Profesor> seleccionarPorTituloCriteria(String titulo);
+
     
 
 }

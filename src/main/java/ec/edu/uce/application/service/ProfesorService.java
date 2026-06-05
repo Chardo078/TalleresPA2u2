@@ -84,6 +84,18 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorTelefonoNativo(telefono);
     }
 
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre) { 
+        return  this.profesorRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public List<Profesor> seleccionarPorGeneroCriteria(String genero) {
+        return this.profesorRepository.seleccionarPorGeneroCriteria(genero);
+     }
+
+    public List<Profesor> seleccionarPorTituloCriteria(String titulo) { 
+
+        return this.profesorRepository.seleccionarPorTituloCriteria(titulo);
+    }
     
 
 
