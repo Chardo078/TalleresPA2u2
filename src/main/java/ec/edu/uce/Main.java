@@ -1,10 +1,13 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
+import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
@@ -27,12 +30,16 @@ public class Main {
         @Inject
         private ProfesorService pService;
 
+        @Inject 
+        private CiudadanoService cService;
+
+
         @Override
 
         public int run(String... args) {
 
             System.out.println("CONEXION A BASE DE DATOS");
-
+/*
             Estudiante e1 = new Estudiante();
             e1.setNombre(null);
             e1.setApellido(null);
@@ -54,7 +61,7 @@ public class Main {
             e3.setGenero("M");
             this.eService.guardar(e3);
 
-            /*
+            
              * 
              * 
              * 
@@ -145,8 +152,7 @@ public class Main {
              * System.out.println("- " + pTelefonoN.getNombre() + " " +
              * pTelefonoN.getApellido());
              * }
-             */
-
+             
             List<Estudiante> eTodosCriteria = this.eService.buscarTodosCriteria();
 
             System.out.println("Todos los registros(Criteria API)");
@@ -196,7 +202,13 @@ public class Main {
             }
 
 
-
+*/
+        
+Ciudadano ciu1 = new Ciudadano();
+        ciu1.setNombre("Jair");
+        ciu1.setApellido("Pila");
+        ciu1.setFechaNacimiento(LocalDateTime.now());
+        this.cService.guardar(ciu1);
 
             return 0;
         }
