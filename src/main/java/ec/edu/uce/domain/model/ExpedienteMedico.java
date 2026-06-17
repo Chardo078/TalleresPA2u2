@@ -1,5 +1,6 @@
 package ec.edu.uce.domain.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,7 +30,7 @@ public class ExpedienteMedico {
     @Column(name = "exp_sanguineo")
     private String grupoSanguineo;
 
-    @OneToOne
+    @OneToOne(cascade= CascadeType.PERSIST)
     @JoinColumn(name = "exp_pac")
     private Paciente paciente;
 
