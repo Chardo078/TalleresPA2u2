@@ -1,11 +1,16 @@
 package ec.edu.uce.domain.model;
 
+import java.util.List;
+
 import io.quarkus.Generated;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -29,6 +34,9 @@ public class Materia {
     @Column(name = "mat_creditos")
 
     private Integer creditos;
+
+    @ManyToMany(mappedBy = "materias",cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+    private List <Alumno> alumnos;
 
     public Integer getId() {
         return id;
@@ -54,10 +62,21 @@ public class Materia {
         this.creditos = creditos;
     }
 
-    @Override
-    public String toString() {
-        return "Materia [id=" + id + ", nombre=" + nombre + ", creditos=" + creditos + "]";
+
+    public List<Alumno> getAlumnos() {
+        return alumnos;
     }
 
+    public void setAlumnos(List<Alumno> alumnos) {
+        this.alumnos = alumnos;
+    }
+
+    @Override
+    public String toString() {
+        return "Materia [id=" + id + ", nombre=" + nombre + ", creditos=" + creditos + ", alumnos=" + alumnos + "]";
+    }
+
+ 
+    
     
 }

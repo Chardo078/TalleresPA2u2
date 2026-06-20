@@ -5,16 +5,20 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.edu.uce.application.service.AlumnoService;
 import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.ClienteService;
 import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.MateriaService;
 import ec.edu.uce.application.service.PedidoService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Alumno;
 import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Cliente;
 import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.model.Materia;
 import ec.edu.uce.domain.model.Pedido;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
@@ -39,39 +43,72 @@ public class Main {
         @Inject
         private ClienteService clienteService;
 
+        @Inject
+        private MateriaService materiaService;
+
+        @Inject
+        private AlumnoService alumnoService;
+
         @Override
 
         public int run(String... args) {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
-            Cliente c1 = new Cliente();
-            c1.setNombre("jaime");
-            c1.setCedula("1723530984");
+            /*
+             * // Alumno que tomo 2 materias
+             * Alumno a1 = new Alumno();
+             * a1.setNombre("david");
+             * 
+             * Materia m1 = new Materia();
+             * 
+             * m1.setNombre("avanzada");
+             * m1.setCreditos(4);
+             * 
+             * 
+             * Materia m2 = new Materia();
+             * 
+             * m2.setNombre("web");
+             * m2.setCreditos(6);
+             * 
+             * List<Materia> listMaterias = List.of(m1,m2);
+             * 
+             * 
+             * a1.setMaterias(listMaterias);
+             * 
+             * this.alumnoService.guardar(a1);
+             * 
+             */
+
+            Materia m3 = new Materia();
+
+            m3.setNombre("distribuida");
+            m3.setCreditos(8);
+
+            Alumno a2 = new Alumno();
+            a2.setNombre("Raul");
+            a2.setMaterias(List.of(m3));
+
+            Alumno a3 = new Alumno();
+            a3.setNombre("Enner");
+
+            a3.setMaterias(List.of(m3));
+
+            m3.setAlumnos(List.of(a2, a3));
+
+            this.materiaService.guardar(m3);
+
             
-            Pedido p1 = new Pedido();
-            p1.setFecha(LocalDate.now());
-            p1.setTotal(20.00);
-            p1.setCliente(c1);  
+            List<Alumno> alumnPorMateria = this.alumnoService.alumnosPorMateria(1);
 
-            Pedido p2 = new Pedido();
-            p2.setFecha(LocalDate.now());
-            p2.setTotal(30.00);
-            p2.setCliente(c1);
 
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p2);
-            pedidos.add(p1);
+            System.out.println("aLUMNOS POR MATERIA");
+
+            for(Alumno aMat:alumnPorMateria)
+            {
+                System.out.println(aMat);
+            }
             
-            c1.setPedidos(pedidos);
-
-            this.clienteService.guardar(c1);
-
-
-
-
-
-
             return 0;
         }
 
