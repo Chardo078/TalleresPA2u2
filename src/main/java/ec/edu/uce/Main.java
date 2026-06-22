@@ -5,17 +5,22 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.edu.uce.application.service.ActorService;
 import ec.edu.uce.application.service.CiudadanoService;
 import ec.edu.uce.application.service.ClienteService;
 import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.PedidoService;
+import ec.edu.uce.application.service.PeliculaService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.domain.model.Actor;
+import ec.edu.uce.domain.model.Alumno;
 import ec.edu.uce.domain.model.Ciudadano;
 import ec.edu.uce.domain.model.Cliente;
 import ec.edu.uce.domain.model.Empleado;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.domain.model.Pelicula;
 import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -34,10 +39,10 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private PedidoService pedidoService;
+        private PeliculaService peliculaService;
 
         @Inject
-        private ClienteService clienteService;
+        private ActorService actorService;
 
         @Override
 
@@ -45,32 +50,34 @@ public class Main {
 
             System.out.println("CONEXION A BASE DE DATOS");
 
-            Cliente c1 = new Cliente();
-            c1.setNombre("jaime");
-            c1.setCedula("1723530984");
-            
-            Pedido p1 = new Pedido();
-            p1.setFecha(LocalDate.now());
-            p1.setTotal(20.00);
-            p1.setCliente(c1);  
+            Actor a1 = new Actor();
+            a1.setNombre("Samuel");
 
-            Pedido p2 = new Pedido();
-            p2.setFecha(LocalDate.now());
-            p2.setTotal(30.00);
-            p2.setCliente(c1);
+            Pelicula p1 = new Pelicula();
 
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p2);
-            pedidos.add(p1);
-            
-            c1.setPedidos(pedidos);
+            p1.setTitulo("Movie1");
 
-            this.clienteService.guardar(c1);
+            Pelicula p2 = new Pelicula();
 
+            p2.setTitulo("Movie2");
 
+            List<Pelicula> listPeliculas = List.of(p1, p2);
 
+            a1.setPeliculas(listPeliculas);
 
+            this.actorService.guardar(a1);
 
+            List<Actor> selecPorId = this.actorService.seleccionarPorIdActors(1);
+
+            System.out.println("Peliculas del actor con id 1");
+
+            for (Actor act : selecPorId) {
+
+                for (Pelicula peli : act.getPeliculas()) {
+
+                    System.out.println("- " + peli.getTitulo());
+                }
+            }
 
             return 0;
         }

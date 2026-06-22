@@ -2,8 +2,10 @@ package ec.edu.uce.domain.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,40 +27,34 @@ public class Actor {
     private Integer id;
 
     @Column(name = "act_nombre")
-    private Integer nombre;
+    private String nombre;
 
-     @ManyToMany
-    @JoinTable(name = "actor_pelicula", joinColumns = 
-    @JoinColumn(name = "actpe_id_actor"), inverseJoinColumns = 
-    @JoinColumn(name = "actpe_id_pelicula"))
+    @ManyToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+    @JoinTable(name = "actor_pelicula", joinColumns = @JoinColumn(name = "actpe_id_actor"), inverseJoinColumns = @JoinColumn(name = "actpe_id_pelicula"))
     private List<Pelicula> peliculas;
 
-     public Integer getId() {
-         return id;
-     }
+    public Integer getId() {
+        return id;
+    }
 
-     public void setId(Integer id) {
-         this.id = id;
-     }
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-     public Integer getNombre() {
-         return nombre;
-     }
+    public String getNombre() {
+        return nombre;
+    }
 
-     public void setNombre(Integer nombre) {
-         this.nombre = nombre;
-     }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-     public List<Pelicula> getPeliculas() {
-         return peliculas;
-     }
+    public List<Pelicula> getPeliculas() {
+        return peliculas;
+    }
 
-     public void setPeliculas(List<Pelicula> peliculas) {
-         this.peliculas = peliculas;
-     }
-
-
-    
-
+    public void setPeliculas(List<Pelicula> peliculas) {
+        this.peliculas = peliculas;
+    }
 
 }
