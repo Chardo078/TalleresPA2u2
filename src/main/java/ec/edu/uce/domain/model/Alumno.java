@@ -28,7 +28,7 @@ public class Alumno {
     @Column(name = "alumn_nombre")
     private String nombre;
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     @JoinTable(name = "alumno_materia", joinColumns = 
     @JoinColumn(name = "alma_id_alumno"), inverseJoinColumns = 
     @JoinColumn(name = "alma_id_materia"))
